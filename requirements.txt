@@ -7,3 +7,4 @@ protobuf
 websockets
 google-play-scraper
 pycryptodome
+protobuf-decoder
