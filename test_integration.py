@@ -257,7 +257,7 @@ class TestFinalCraftlandIntegration(unittest.TestCase):
                     4: "leg_token_123",          # legacy_token
                     6: mp.CRAFTLAND_MODE_ID,     # mode_id
                     7: mp.CRAFTLAND_QUEUE_ID,    # queue_id
-                    19: "C8CE29B64FFB1991868E4D3E89973807K675", # map_code
+                    19: "#S00Z9J", # map_code
                     42: "01234"                  # match_code
                 }
             }
@@ -447,14 +447,14 @@ class TestFinalCraftlandIntegration(unittest.TestCase):
         raw_join_1 = mp.build_rudp_join_match_post(
             account_id=19377837647,
             match_id=445566,
-            map_code="9A882B03B35E14585D76F7907FC25C2FK675",
+            map_code="#4K54N3",
             access_token="tok_abc",
             nickname="JXE_PMX",
         )
         raw_join_2 = mp.build_rudp_join_match_post(
             account_id=19377837647,
             match_id=445566,
-            map_code="9A882B03B35E14585D76F7907FC25C2FK675",
+            map_code="#G48V63",
             access_token="tok_abc",
             nickname="JXE_PMX",
         )
@@ -541,7 +541,7 @@ class TestFinalCraftlandIntegration(unittest.TestCase):
             "893da87f054be62f8f7ca0bcbf7cd898"
         )
         built_like = m.build_workshop_like_payload(
-            map_code="A727E08F790298E68DC67FDC5155971EK062",
+            map_code="#G48V63",
             match_id=2136506277286619136,
             sub_mode=12,
             queue_id=53,
@@ -659,7 +659,7 @@ class TestFinalCraftlandIntegration(unittest.TestCase):
 
         # Verify StartMatch workshop telemetry + minimal toggle
         ws_pkt_telem = mp.build_workshop_matchmaking_request(
-            map_code="9A882B03B35E14585D76F7907FC25C2FK675",
+            map_code="#G48V63",
             client_version="1.135.3",
             include_security_telemetry=True,
         )
@@ -671,7 +671,7 @@ class TestFinalCraftlandIntegration(unittest.TestCase):
             self.assertIn(tk, ws_f15_t)
 
         ws_pkt = mp.build_workshop_matchmaking_request(
-            map_code="9A882B03B35E14585D76F7907FC25C2FK675",
+            map_code="#G48V63",
             client_version="1.135.8",
         )
         ws_top = mp.decode_protobuf_strict(ws_pkt)
@@ -859,7 +859,7 @@ class TestFinalCraftlandIntegration(unittest.TestCase):
                 res_str = await m.play_game(
                     f"127.0.0.1:{srv_port}", "", sharma_pkt, udp_key_hex, mask,
                     19377837647, "BD", "1.135.8", b"0"*16, b"0"*16,
-                    match_index=1, match_id=9911, map_code="9A882B03B35E14585D76F7907FC25C2FK675",
+                    match_index=1, match_id=9911, map_code="#G48V63",
                     use_ugc_sync=False,
                 )
                 self.assertIn("finished", res_str)
