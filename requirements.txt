@@ -6,3 +6,4 @@ aiohttp
 protobuf
 websockets
 google-play-scraper
+pycryptodome
