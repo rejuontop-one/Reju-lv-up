@@ -2,4 +2,6 @@ flask
 gunicorn
 requests
 httpx
+aiohttp
 protobuf
+websockets
